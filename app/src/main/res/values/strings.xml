@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MYRA AI</string>
+    <string name="accessibility_label">MYRA AI</string>
+    <string name="accessibility_description">MYRA uses this service only after you turn it on. App control features are not built yet, so it currently reads nothing and acts on nothing.</string>
+</resources>
