@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.mutableStateOf
 import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
+import androidx.security.crypto.MasterKeys
 
 /**
  * Plain prefs hold toggles and UI state.
@@ -22,13 +22,11 @@ object Store {
     fun init(context: Context) {
         val app = context.applicationContext
         plain = app.getSharedPreferences("myra_prefs", Context.MODE_PRIVATE)
-        val masterKey = MasterKey.Builder(app)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
+        val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
         secure = EncryptedSharedPreferences.create(
-            app,
             "myra_secure",
-            masterKey,
+            masterKeyAlias,
+            app,
             EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
             EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
         )
